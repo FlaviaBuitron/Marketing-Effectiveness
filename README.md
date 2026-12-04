@@ -50,6 +50,17 @@ El notebook fija `np.random.seed(42)`, así que los resultados deberían ser rep
 
 ## Resultados
 
-Las mejores submissions se obtuvieron con un árbol de decisión con ajuste del umbral de decisión
-y con un Random Forest optimizado. Las puntuaciones exactas, con el detalle de cada experimento,
-están en las conclusiones del notebook.
+| Modelo | Macro F1 (hold-out) | Kaggle pública | Kaggle privada |
+|---|---|---|---|
+| Árbol de decisión optimizado + ajuste de umbral | 0,714 | 0,7179 | **0,6870** |
+| AdaBoost final | 0,717 | 0,7141 | 0,6854 |
+| Random Forest optimizado | 0,714 | 0,7232 | 0,6847 |
+| KNN optimizado | 0,662 | 0,6574 | 0,6357 |
+
+Principales conclusiones:
+
+- Sin la variable `duration` (fuga de información) hay un techo en torno a 0,71 de Macro F1.
+- Tratar el desbalance, regularizar y ajustar el umbral aportó más que cambiar de algoritmo.
+- El orden de los modelos en la validación interna se mantuvo en Kaggle.
+
+El detalle de cada experimento está en las conclusiones del notebook.
